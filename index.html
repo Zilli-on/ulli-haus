@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#070504" />
+
+<title>Ulli Haus</title>
+<meta name="description" content="Ulli Haus â€” private, hand-curated dinners by Ulli Haus. Apply for a seat at the next table." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070504'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23ede3d0'%3EU%3C/text%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ulli Haus" />
+<meta property="og:title" content="Ulli Haus" />
+<meta property="og:description" content="Private, hand-curated dinners by invitation. Apply for a seat." />
+<meta property="og:locale" content="en_GB" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#070504;
+    --ivory:#ede3d0;
+    --ivory-dim:rgba(237,227,208,.55);
+    --ivory-faint:rgba(237,227,208,.22);
+    --hair:rgba(237,227,208,.20);
+    --hair-soft:rgba(237,227,208,.10);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ivory);
+    background:
+      radial-gradient(70% 50% at 50% 120%, rgba(140,80,32,.06) 0%, rgba(140,80,32,0) 70%),
+      var(--ink);
+    min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+    padding:max(env(safe-area-inset-top),24px) 24px max(env(safe-area-inset-bottom),32px);
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  body::after{
+    content:"";position:fixed;inset:-50%;pointer-events:none;z-index:1;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* small eyebrow */
+  .meta-top{
+    font-family:'Inter',sans-serif;
+    font-size:9.5px;letter-spacing:.46em;text-transform:uppercase;
+    color:var(--ivory-dim);font-weight:300;
+    text-align:center;z-index:5;position:relative;
+  }
+  .mark{
+    width:46px;height:1px;background:var(--hair);
+    margin:18px auto 56px;z-index:5;position:relative;
+  }
+
+  /* WORDMARK â€” ULLI HAUS, Bodoni Moda, all-caps tracked, HermÃ¨s/Cipriani-grade */
+  .wordmark{
+    font-family:'Bodoni Moda',serif;
+    font-style:normal;font-weight:400;
+    font-size:clamp(40px, 8.4vw, 96px);
+    font-variation-settings:"opsz" 96;
+    line-height:1;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ivory);
+    text-align:center;
+    z-index:5;position:relative;
+    /* offset right-pad to optically compensate the trailing tracking */
+    padding-left:.18em;
+  }
+
+  .mark-below{
+    width:46px;height:1px;background:var(--hair);
+    margin:56px auto 0;z-index:5;position:relative;
+  }
+
+  /* RSVP â€” ultra-thin hairline button, generous tracking */
+  .cta{
+    margin-top:38px;z-index:5;position:relative;
+    background:transparent;color:var(--ivory);
+    border:1px solid var(--hair);
+    border-radius:0;
+    padding:15px 38px;
+    font-size:10.5px;letter-spacing:.46em;font-weight:300;text-transform:uppercase;
+    font-family:'Inter',sans-serif;cursor:pointer;
+    transition:background .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .cta:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory);}
+
+  footer{
+    position:fixed;bottom:max(env(safe-area-inset-bottom),22px);left:0;right:0;
+    text-align:center;font-size:9.5px;letter-spacing:.46em;text-transform:uppercase;
+    color:var(--ivory-faint);font-weight:300;z-index:5;
+  }
+
+  /* MODAL */
+  .scrim{
+    position:fixed;inset:0;background:rgba(6,4,3,.86);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:24px;
+  }
+  .scrim.open{display:flex;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  .modal{
+    width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;
+    background:#0a0807;border:1px solid var(--hair);
+    padding:40px 36px 32px;color:var(--ivory);position:relative;
+    scrollbar-width:thin;scrollbar-color:var(--hair) transparent;
+  }
+  .modal::-webkit-scrollbar{width:6px;}
+  .modal::-webkit-scrollbar-thumb{background:var(--hair);}
+  .modal .x{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--ivory-dim);
+    font-size:22px;cursor:pointer;line-height:1;font-family:inherit;}
+  .modal .x:hover{color:var(--ivory);}
+  .modal h2{
+    font-family:'Bodoni Moda',serif;font-style:normal;font-weight:400;
+    font-size:30px;font-variation-settings:"opsz" 72;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ivory);margin-bottom:10px;line-height:1;padding-left:.16em;
+  }
+  .modal p.sub{font-size:12.5px;color:var(--ivory-dim);margin-bottom:18px;line-height:1.55;font-weight:400;}
+  .modal label{display:block;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--ivory-dim);margin:14px 0 4px;font-weight:300;}
+  .modal label .opt{color:var(--ivory-faint);font-size:9px;margin-left:8px;letter-spacing:.42em;}
+  .modal input[type="text"], .modal input[type="email"], .modal input[type="tel"],
+  .modal textarea, .modal select{
+    width:100%;background:transparent;
+    border:none;border-bottom:1px solid var(--hair);
+    border-radius:0;padding:8px 0;color:var(--ivory);font-size:15px;
+    font-family:inherit;outline:none;transition:border-color .2s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .modal textarea{min-height:64px;resize:vertical;line-height:1.5;}
+  .modal select{
+    cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ede3d0' stroke-opacity='.55' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 4px center;background-size:11px 7px;
+    padding-right:22px;
+  }
+  .modal select option{background:#0a0807;color:var(--ivory);}
+  .modal input:focus, .modal textarea:focus, .modal select:focus{border-bottom-color:var(--ivory);}
+  .modal .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 8px;
+    font-size:11.5px;color:var(--ivory-dim);line-height:1.55;cursor:pointer;letter-spacing:.02em;}
+  .modal .consent input{margin-top:3px;accent-color:var(--ivory);}
+  .modal button.submit{
+    width:100%;margin-top:18px;background:var(--ivory);color:var(--ink);
+    border:none;border-radius:0;padding:15px;font-size:10.5px;
+    letter-spacing:.46em;text-transform:uppercase;font-weight:400;cursor:pointer;
+    font-family:'Inter',sans-serif;transition:opacity .25s ease;
+  }
+  .modal button.submit:hover{opacity:.86;}
+  .modal .success{display:none;text-align:center;padding:8px 0;}
+  .modal .success h2{margin-bottom:14px;}
+  .modal .success p{color:var(--ivory-dim);font-size:13.5px;}
+  .modal.done form{display:none;}
+  .modal.done .success{display:block;}
+
+  @media (max-width:480px){
+    .cta{margin-top:32px;padding:14px 30px;font-size:10px;letter-spacing:.42em;}
+    .wordmark{letter-spacing:.16em;}
+    .mark, .mark-below{margin:14px auto 40px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="meta-top">By Invitation Only</div>
+<div class="mark"></div>
+
+<h1 class="wordmark">Ulli&nbsp;Haus</h1>
+
+<div class="mark-below"></div>
+
+<button class="cta" id="rsvpBtn" aria-haspopup="dialog">Request a Seat</button>
+
+<footer>Vienna Â· MMXXVI</footer>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal">
+    <button class="x" id="closeBtn" aria-label="Close">Ã—</button>
+    <form id="rsvpForm" action="https://formsubmit.co/ajax/fdambock@gmail.com" method="POST">
+      <h2 id="modalTitle">RSVP</h2>
+      <p class="sub">Tell us a little about yourself â€” we curate a small table by hand.</p>
+      <input type="hidden" name="_subject" value="Ulli Haus Â· new application" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <label for="rname">Name</label>
+      <input type="text" id="rname" name="Name" required autocomplete="name" />
+
+      <label for="remail">Email</label>
+      <input type="email" id="remail" name="Email" required autocomplete="email" />
+
+      <label for="rphone">Phone <span class="opt">OPTIONAL</span></label>
+      <input type="tel" id="rphone" name="Phone" autocomplete="tel" inputmode="tel" />
+
+      <label for="rinsta">Instagram <span class="opt">OPTIONAL</span></label>
+      <input type="text" id="rinsta" name="Instagram" placeholder="@handle" autocomplete="off" autocapitalize="off" spellcheck="false" />
+
+      <label for="rlinkedin">LinkedIn <span class="opt">OPTIONAL</span></label>
+      <input type="text" id="rlinkedin" name="LinkedIn" placeholder="linkedin.com/in/â€¦" autocomplete="off" autocapitalize="off" spellcheck="false" />
+
+      <label for="rseats">Seats</label>
+      <select id="rseats" name="Seats" required>
+        <option value="" disabled selected>Please select</option>
+        <option value="Just me">Just me</option>
+        <option value="Me + 1 guest">Me + 1 guest</option>
+      </select>
+
+      <label for="rdiet">Allergies & Diet</label>
+      <input type="text" id="rdiet" name="Allergies_Diet" required placeholder="e.g. none Â· vegetarian Â· lactose" />
+
+      <label for="rwhy">Why would you like to join?</label>
+      <textarea id="rwhy" name="Why_join" required rows="3" placeholder="A line or two is enough."></textarea>
+
+      <label class="consent">
+        <input type="checkbox" name="Consent" value="yes" required />
+        <span>I'd like to be contacted about upcoming Ulli Haus dinners.</span>
+      </label>
+      <button type="submit" class="submit">Apply</button>
+    </form>
+    <div class="success">
+      <h2>Thank you.</h2>
+      <p>We'll be in touch when the next dinner is set.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const scrim = document.getElementById('scrim');
+  const modal = document.getElementById('modal');
+  const openBtn = document.getElementById('rsvpBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const form = document.getElementById('rsvpForm');
+  function open(){ scrim.classList.add('open'); setTimeout(()=>document.getElementById('rname').focus(),50); }
+  function close(){ scrim.classList.remove('open'); modal.classList.remove('done'); form.reset(); }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  scrim.addEventListener('click', e => { if(e.target===scrim) close(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button.submit');
+    btn.disabled = true; btn.textContent = 'Sendingâ€¦';
+    try{
+      const fd = new FormData(form);
+      const res = await fetch(form.action, { method:'POST', body:fd, headers:{Accept:'application/json'} });
+      if(res.ok){ modal.classList.add('done'); }
+      else { btn.disabled=false; btn.textContent='Apply'; alert('Something went wrong. Please try again in a moment.'); }
+    } catch(err){
+      btn.disabled=false; btn.textContent='Apply';
+      alert('Connection error. Please try again.');
+    }
+  });
+</script>
+
+</body>
+</html>
+

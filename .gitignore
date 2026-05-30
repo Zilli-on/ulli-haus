@@ -1,0 +1,40 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# Deploy artifacts
+.vercel/
+.netlify/
+dist/
+build/
+.cache/
+
+# Node (in case anyone adds tooling later)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+_logs/
+_deploy_logs/
+
+# Working scratch
+_scratch/
+_review/
